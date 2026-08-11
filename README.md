@@ -1,5 +1,7 @@
 # cvss-calculator
 
+[![CI](https://github.com/1B05H1N/cvss-calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/1B05H1N/cvss-calculator/actions/workflows/ci.yml)
+
 CVSS v3.1 base score calculator. Parses a vector string and computes the Base
 score and qualitative severity per the FIRST.org specification - including the
 exact v3.1 Roundup behavior. Pure Python standard library, no dependencies.
