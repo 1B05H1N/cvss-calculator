@@ -1,3 +1,5 @@
+import contextlib
+import io
 import unittest
 
 import cvss
@@ -42,6 +44,17 @@ class SeverityTests(unittest.TestCase):
         self.assertEqual(cvss.severity_rating(4.0), "Medium")
         self.assertEqual(cvss.severity_rating(7.0), "High")
         self.assertEqual(cvss.severity_rating(9.0), "Critical")
+
+
+class CliTests(unittest.TestCase):
+    def test_base_only_limitation_is_displayed(self):
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cvss.main([
+                "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            ]), 0)
+        self.assertIn("Temporal and Environmental metrics are not calculated",
+                      stderr.getvalue())
 
 
 if __name__ == "__main__":

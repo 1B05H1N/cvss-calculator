@@ -23,6 +23,9 @@ PR_VALUES = {
     "C": {"N": 0.85, "L": 0.68, "H": 0.50},  # Scope Changed
 }
 REQUIRED = ("AV", "AC", "PR", "UI", "S", "C", "I", "A")
+BASE_ONLY_LIMITATION = (
+    "Base metric scores only; Temporal and Environmental metrics are not calculated."
+)
 
 
 def roundup(value):
@@ -90,9 +93,13 @@ def score_vector(vector):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="CVSS v3.1 base score calculator.")
+    parser = argparse.ArgumentParser(
+        description="CVSS v3.1 base score calculator.",
+        epilog="Limitation: " + BASE_ONLY_LIMITATION,
+    )
     parser.add_argument("vectors", nargs="+", help="one or more CVSS v3.1 vector strings")
     args = parser.parse_args(argv)
+    sys.stderr.write("NOTE: %s\n" % BASE_ONLY_LIMITATION)
     rc = 0
     for vector in args.vectors:
         try:

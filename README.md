@@ -9,6 +9,10 @@ exact v3.1 Roundup behavior. Pure Python standard library, no dependencies.
 > **Goal:** a dependency-free, correct CVSS base scorer you can drop into a
 > triage pipeline and trust against the published examples.
 
+> **Base score only:** This tool does **not** calculate CVSS Temporal or
+> Environmental scores. Do not treat its result as a complete, context-adjusted
+> vulnerability severity score.
+
 ## What it does
 
 - Parses CVSS v3.1 vectors (with or without the `CVSS:3.1/` prefix)
@@ -32,7 +36,8 @@ python3 cvss.py "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
 python3 cvss.py "AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N" "AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
 ```
 
-Output: `score  severity  vector`.
+Output: `score  severity  vector`, plus a reminder that Temporal and
+Environmental metrics are not calculated.
 
 ## Test
 
